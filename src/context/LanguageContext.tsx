@@ -12,6 +12,9 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLang] = useState<LangCode>(() => {
     try {
+      const params = new URLSearchParams(window.location.search)
+      const urlLang = params.get('lang') as LangCode | null
+      if (urlLang && urlLang in locales) return urlLang
       const saved = localStorage.getItem('portfolio-lang') as LangCode | null
       if (saved && saved in locales) return saved
       return navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'
